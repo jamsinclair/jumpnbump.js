@@ -106,7 +106,17 @@ const playPageMeta: PageMeta = {
 function LevelPreview({ level }: { level: Level }) {
     return (
         <div>
-            <img src={`/levels/${level.imageUrl}`} alt={`Preview of the level ${level.name}`} />
+            <div className="relative aspect-[400/256] bg-gray-200">
+                <p className="absolute inset-0 flex items-center justify-center text-sm font-bold">
+                    Loading...
+                </p>
+                <img
+                    key={level.imageUrl}
+                    className="relative w-full h-full"
+                    src={`/levels/${level.imageUrl}`}
+                    alt={`Preview of the level ${level.name}`}
+                />
+            </div>
             <p className="text-sm md:text-xs font-bold py-1">{level.name}</p>
         </div>
     );
