@@ -107,9 +107,7 @@ function LevelPreview({ level }: { level: Level }) {
     return (
         <div>
             <div className="relative aspect-[400/256] bg-gray-200">
-                <p className="absolute inset-0 flex items-center justify-center text-sm font-bold">
-                    Loading...
-                </p>
+                <p className="absolute inset-0 flex items-center justify-center text-sm font-bold">Loading...</p>
                 <img
                     key={level.imageUrl}
                     className="relative w-full h-full"
