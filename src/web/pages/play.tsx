@@ -10,6 +10,7 @@ import { lazy } from 'preact-iso';
 import { Controls } from '../components/controls';
 import { DEFAULT_CONTROLS } from '../../constants';
 import type { GameInputDevice } from '../../inputs';
+import levels from '../levels.json';
 
 const DEBUG_GAMEPAD = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug');
 const GamepadDebug: (() => JSX.Element) | null = DEBUG_GAMEPAD
@@ -129,6 +130,16 @@ export default function Play() {
         datFile: 'jumpbump.dat',
         imageUrl: 'jumpbump.jpg',
     });
+
+    const onLevelSelect = (level: Level) => {
+        setGameOptions((prev) => ({ ...prev, dat: undefined }));
+        setSelectedLevel(level);
+    };
+
+    const onRandomLevel = () => {
+        const otherLevels = levels.filter((level) => level.datFile !== selectedLevel.datFile);
+        onLevelSelect(otherLevels[Math.floor(Math.random() * otherLevels.length)]);
+    };
 
     const onCustomLevelLoad = (e: any) => {
         const { files } = e.target;
@@ -263,6 +274,16 @@ export default function Play() {
                         Connect a gamepad via USB or Bluetooth, press a button on it, and it will appear in the
                         dropdowns above.
                     </p>
+                    <p className="text-sm md:text-xs pt-3">
+                        Having issues with your gamepad? Please{' '}
+                        <a
+                            href="https://github.com/jamsinclair/jumpnbump.js/issues/new?title=Gamepad%20Issue&body=Gamepad%20Name%3A%0A%0ABrowser%20and%20Operating%20System%3A%0A%0AWhat%20happened%3A%0A"
+                            className="text-brainchild-secondary font-bold"
+                        >
+                            open an issue on GitHub
+                        </a>
+                        .
+                    </p>
                     <p className="text-sm md:text-xs pt-3">Additional controls:</p>
                     <ul className="list-disc list-inside text-sm md:text-xs">
                         <li>
@@ -295,6 +316,12 @@ export default function Play() {
                             className="w-full mt-2 mx-auto block bg-brainchild-tertiary hover:bg-brainchild-tertiary-hover border-1 border-black p-1 text-md md:text-sm font-bold uppercase cursor-pointer focus:outline-none focus:ring-2 focus:ring-brainchild-tertiary focus:ring-offset-2"
                         >
                             Change Level
+                        </button>
+                        <button
+                            onClick={onRandomLevel}
+                            className="w-full mt-2 mx-auto block bg-brainchild-tertiary hover:bg-brainchild-tertiary-hover border-1 border-black p-1 text-md md:text-sm font-bold uppercase cursor-pointer focus:outline-none focus:ring-2 focus:ring-brainchild-tertiary focus:ring-offset-2"
+                        >
+                            Random Level
                         </button>
                         <input
                             className="sr-only custom-level-upload-input"
@@ -385,10 +412,7 @@ export default function Play() {
                 <LevelSelector
                     close={() => setShowLevelSelector(false)}
                     selectedLevel={selectedLevel}
-                    setSelectedLevel={(level: Level) => {
-                        setGameOptions((prev) => ({ ...prev, dat: undefined }));
-                        setSelectedLevel(level);
-                    }}
+                    setSelectedLevel={onLevelSelect}
                 />
             ) : null}
         </Layout>
